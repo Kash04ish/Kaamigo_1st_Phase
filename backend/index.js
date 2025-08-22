@@ -23,6 +23,7 @@ connectFirebase();
 // Import routes
 const userRoutes = require("./routes/userRoutes");
 const gigRoutes = require("./routes/gigRoutes");
+const reelRoutes = require("./routes/reelRoutes");
 
 // Middleware
 app.use(
@@ -53,6 +54,7 @@ app.get("/test-firebase", async (req, res) => {
 // API routes
 app.use("/api/users", userRoutes);
 app.use("/api/gigs", gigRoutes);
+app.use("/api/reels", reelRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

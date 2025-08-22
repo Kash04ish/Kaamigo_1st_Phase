@@ -2,10 +2,17 @@ require('dotenv').config(); // ← Make sure this is FIRST
 
 const admin = require("firebase-admin");
 
-// Initialize Firebase Admin SDK
-const serviceAccount = require('../config/credentials/firebase-service-account.json');
+// Initialize Firebase Admin SDK using environment variable
+let serviceAccount;
+try {
+  // Parse the Firebase service account from environment variable
+  serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+} catch (error) {
+  console.error("Error parsing Firebase credentials from environment variable:", error);
+  throw new Error("Invalid or missing Firebase credentials in environment variable");
+}
 
-console.log("Raw ENV Value:", process.env.FIREBASE_SERVICE_ACCOUNT);
+console.log("Firebase Project ID:", serviceAccount?.project_id || "Not found");
 
 // Initialize Firebase Admin
 if (!admin.apps.length) {

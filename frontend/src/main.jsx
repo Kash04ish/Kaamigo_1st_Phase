@@ -15,7 +15,8 @@ import Coins from "./Pages/coins.jsx";
 import ContactUs from "./Pages/contactus.jsx";
 import Blog from "./Pages/blog.jsx";
 import Jobs from "./Components/job.jsx";
-import Reels from "./Components/reels.jsx";
+import ReelsComponent from "./Components/reels.jsx";  // Original component
+import ReelsPage from "./Pages/ReelsPage.jsx";       // New enhanced Reels page
 import Profile from "./Components/profile.jsx";
 import Features from "./Components/feature.jsx";
 import HowItWorks from "./Components/howItWork.jsx";
@@ -40,7 +41,7 @@ createRoot(document.getElementById("root")).render(
           <Route path="/sign" element={<Signup/>} />
           <Route path="/login" element={<LoginPage/>} />
           <Route path="/explore" element={<Explore/>} />
-          <Route path="/explore/reels" element={<Reels/>} />
+          <Route path="/explore/reels" element={<ReelsPage/>} />
           <Route path="/explore/jobs" element={<Jobs/>} />
           <Route path="/explore/profile" element={<Profile/>} />
           <Route path="/explore/features" element={<Features/>} />

@@ -12,6 +12,7 @@ import {
   FaTimes,
 } from "react-icons/fa";
 import MapWithRadius from "../mapWithRedius";
+import ReelsSection from "../Components/ReelsSection";
 
 export default function Explore() {
   const navigate = useNavigate();
@@ -173,6 +174,9 @@ export default function Explore() {
                 </button>
               </div>
             </div>
+
+            {/* Reels Section Integration */}
+            <ReelsSection />
 
             <div className="mt-12">
               <h4 className="text-xl font-semibold mb-4 text-gray-800">Featured Freelancers</h4>

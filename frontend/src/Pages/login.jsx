@@ -14,24 +14,18 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const { signOut } = useClerk();
 
-  // ✅ Handle redirect callback from Google login
+  // ✅ Handle redirect callback from OAuth providers
   useEffect(() => {
-    const handleRedirect = async () => {
-      if (!isLoaded) return;
+    // Check if there's a redirect happening
+    if (!isLoaded || !signIn) return;
 
-      try {
-        const result = await signIn.handleRedirectCallback();
-        if (result?.createdSessionId) {
-          await setActive({ session: result.createdSessionId });
-          navigate("/");
-        }
-      } catch (err) {
-        console.error("Redirect login failed:", err);
-      }
-    };
-
-    handleRedirect();
-  }, [isLoaded, signIn, setActive, navigate]);
+    // Clerk now automatically handles the redirect callback
+    // We just need to make sure our component is aware of the auth state
+    // If we're already signed in after the redirect, navigate to home
+    if (isSignedIn) {
+      navigate("/");
+    }
+  }, [isLoaded, signIn, isSignedIn, navigate]);
 
   // ✅ Redirect to home if already signed in
   useEffect(() => {
@@ -53,13 +47,18 @@ export default function LoginPage() {
   };
 
   const handleSocialLogin = async (provider) => {
+    if (!signIn) return;
+    
     try {
+      // Using the standard OAuth syntax for Clerk
       await signIn.authenticateWithRedirect({
-        strategy: `oauth_${provider}`,
-        redirectUrl: "/login", // must match route
+        strategy: provider,
+        redirectUrl: window.location.href, // Redirect back to the current URL
+        redirectUrlComplete: "/explore" // Where to go after successful authentication
       });
     } catch (err) {
       console.error("Social login failed:", err);
+      setError("Social login failed. Please try again.");
     }
   };
 
@@ -122,19 +121,19 @@ export default function LoginPage() {
 
           <div className="flex justify-center gap-4">
             <button
-              onClick={() => handleSocialLogin("google")}
+              onClick={() => handleSocialLogin("oauth_google")}
               className="bg-gray-100 p-3 rounded-full hover:bg-gray-200"
             >
               <FaGoogle className="text-red-500 text-lg" />
             </button>
             <button
-              onClick={() => handleSocialLogin("facebook")}
+              onClick={() => handleSocialLogin("oauth_facebook")}
               className="bg-gray-100 p-3 rounded-full hover:bg-gray-200"
             >
               <FaFacebookF className="text-blue-600 text-lg" />
             </button>
             <button
-              onClick={() => handleSocialLogin("apple")}
+              onClick={() => handleSocialLogin("oauth_apple")}
               className="bg-gray-100 p-3 rounded-full hover:bg-gray-200"
             >
               <FaApple className="text-black text-lg" />
